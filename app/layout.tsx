@@ -1,5 +1,6 @@
 import type {Metadata} from "next";
 import "./globals.css";
+import "./anna-intro.css";
 export const metadata:Metadata={
  title:"Anna — Creative QA Portfolio",
  description:"The creative web, UX/UI, and QA portfolio of Sureeporn (Anna) Apaikawee.",
