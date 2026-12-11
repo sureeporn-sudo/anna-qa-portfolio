@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { startLivingPortrait } from "./living-portrait";
 import { portraitMarkup } from "./portrait-markup";
 
-export function AnnaIntro({ onEnter }: { onEnter: (target?: "about") => void }) {
+export function AnnaIntro({ homePath, onEnter }: { homePath: string; onEnter: (target?: "about") => void }) {
   const intro = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -14,7 +14,7 @@ export function AnnaIntro({ onEnter }: { onEnter: (target?: "about") => void }) 
   return (
     <main className="anna-entry" ref={intro}>
       <header className="anna-entry-header">
-        <a className="logo" href="/" aria-label="Anna home">A<span>✦</span></a>
+        <a className="logo" href={homePath} aria-label="Anna home">A<span>✦</span></a>
         <nav aria-label="Introduction">
           <button type="button" onClick={() => onEnter("about")}>About Me</button>
         </nav>

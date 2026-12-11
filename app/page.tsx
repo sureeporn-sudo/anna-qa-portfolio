@@ -9,7 +9,8 @@ const projects = [
   ["03","Snapcart CI Pipeline","An automated workflow connecting tests, reports, containers, and deployment checks.","Jenkins · Docker · CI/CD","Pipeline healthy"],
 ];
 function Dots(){return <span className="dots"><i/><i/><i/></span>}
-export default function Home(){
+export default function Home(){return <Portfolio/>;}
+export function Portfolio({ homePath = "/" }: { homePath?: string }){
  const terminalRef=useRef<HTMLDivElement>(null);
  const [terminalActive,setTerminalActive]=useState(false);
  const [entered,setEntered]=useState(false);
@@ -20,14 +21,14 @@ export default function Home(){
   else window.scrollTo(0,0);
  },[entered]);
  useEffect(()=>{if(!entered)return;const node=terminalRef.current;if(!node)return;const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){setTerminalActive(true);observer.disconnect()}},{threshold:.3});observer.observe(node);return()=>observer.disconnect()},[entered]);
- if(!entered)return <AnnaIntro onEnter={target=>{entryTarget.current=target;setEntered(true);}}/>;
+ if(!entered)return <AnnaIntro homePath={homePath} onEnter={target=>{entryTarget.current=target;setEntered(true);}}/>;
  return <main>
-  <nav className="nav shell"><a className="logo" href="/" aria-label="Anna — return to introduction">A<span>✦</span></a><div className="navlinks"><a href="#about">About</a><a href="#work">Work</a><a href="#contact">Contact</a></div><a className="pill" href="#contact">Let&apos;s talk ↗</a></nav>
+  <nav className="nav shell"><a className="logo" href={homePath} aria-label="Anna — return to introduction">A<span>✦</span></a><div className="navlinks"><a href="#about">About</a><a href="#work">Work</a><a href="#contact">Contact</a></div><a className="pill" href="#contact">Let&apos;s talk ↗</a></nav>
   <section className="hero shell" id="top">
    <div><p className="eyebrow"><b/> Open to creative web & QA opportunities</p><h1>I design, build,<br/>test, and<br className="hero-line-break"/> <em>improve</em><br/>digital<br className="hero-line-break"/> experiences.</h1><p className="intro">Creative web maker and QA Engineer based in Vancouver, blending a user-first eye with thoughtful design, front-end building, and reliable testing.</p><div className="actions"><a className="button" href="#work">Explore my work ↓</a><a className="link" href="https://github.com/sureeporn-sudo">GitHub ↗</a></div></div>
    <div className="workspace">
     <div className="code"><header><Dots/><span>anna.spec.js</span><small>⌘ K</small></header><pre><span>describe</span>(<b>&apos;great experiences&apos;</b>, () =&gt; {"{"}{"\n"}  <span>it</span>(<b>&apos;should feel effortless&apos;</b>, () =&gt; {"{"}{"\n"}    expect(product).toBe(<i>reliable</i>);{"\n"}  {"}"});{"\n"}{"}"});</pre></div>
-    <div className="profile"><div className="portrait"><small>ANNA.JPG</small><img src="/anna-profile.png" alt="Anna Sureeporn Apaikawee, QA Engineer"/></div><div><small>QA ENGINEER</small><b>Sureeporn<br/>Apaikawee</b><span>Vancouver, BC</span></div></div>
+    <div className="profile"><div className="portrait"><small>ANNA.JPG</small><img src={`${homePath}anna-profile.png`} alt="Anna Sureeporn Apaikawee, QA Engineer"/></div><div><small>QA ENGINEER</small><b>Sureeporn<br/>Apaikawee</b><span>Vancouver, BC</span></div></div>
     <div className="tests"><div><Dots/><b>Test run</b></div><p>✓ Login flow</p><p>✓ Add to cart</p><p>✓ API response</p><footer><span>3 passed</span><small>1.8s</small></footer></div><div className="badge">ship it! ↗</div>
    </div>
   </section>
